@@ -19,7 +19,7 @@ const AppButton = defineComponent({
 const StatusPill = defineComponent({
   props: { tone: { type: String as PropType<Tone>, default: 'neutral' } },
   setup(props, { slots }) {
-    return () => h(Tag, { class: ['pill', props.tone], size: 'small' }, slots)
+    return () => h(Tag, { class: ['pill', props.tone], size: 'small', disableTransitions: true }, slots)
   },
 })
 

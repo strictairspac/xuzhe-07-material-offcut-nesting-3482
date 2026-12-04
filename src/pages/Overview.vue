@@ -8,6 +8,7 @@ import PlotPanel from '../components/PlotPanel.vue'
 
 const app = useWorkspace()
 const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.items, scenarios[0].values))
+const stoppedCount = computed(() => app.state.orders.filter(order => order.status === 'stopped').length)
 </script>
 
 <template>
@@ -22,8 +23,9 @@ const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.i
     </section>
     <div class="overview-grid">
       <section class="panel"><h2>今日工作</h2><p>{{ meta.scenario }}</p><ol class="inline-list"><li v-for="step in meta.playbook.slice(0, 3)" :key="step">{{ step }}</li></ol></section>
-      <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.handoffs.length }} 份已签发交接凭证</p>
+      <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.knots.length }} 枚登记硬节 · {{ app.state.orders.length }} 份交接单（{{ stoppedCount }} 份停用）</p>
         <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
+        <RouterLink class="app-link overview-knot-link" to="/workbench">登记两面硬节 →</RouterLink>
       </section>
     </div>
   </main>

@@ -8,7 +8,7 @@ export const controls: Field[] = [
 ]
 
 export const scenarios: Scenario[] = [
-  { name: 'WO-18 余板', description: '使用胡桃木主余板，板边预留 8 mm。', values: { width: 620, height: 430, kerf: 3, trim: 8 } },
-  { name: '小板清退', description: '用 375 mm 短档余板处理可旋转的小件。', values: { width: 375, height: 420, kerf: 3, trim: 8 } },
-  { name: '旧锯粗切', description: '旧锯多留一道修边余量，复核首件顺序。', values: { width: 620, height: 430, kerf: 6, trim: 15 } },
+  { name: 'WO-18 余板', description: '使用胡桃木主余板，板边预留 8 mm。', values: { width: 620, height: 430, kerf: 3, trim: 8 }, boardId: 'WO-18' },
+  { name: '小板清退', description: '用 375 mm 短档余板处理可旋转的小件。', values: { width: 375, height: 420, kerf: 3, trim: 8 }, boardId: 'WO-19' },
+  { name: '旧锯粗切', description: '旧锯多留一道修边余量，复核首件顺序。', values: { width: 620, height: 430, kerf: 6, trim: 15 }, boardId: 'WO-18' },
 ]

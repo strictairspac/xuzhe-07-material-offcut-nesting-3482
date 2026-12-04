@@ -1,0 +1,8 @@
+/* 硬节登记与板面图相关的跨页面布局样式 */
+.work-col { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.board-panel-head { justify-content: space-between; margin-bottom: 12px; }
+.board-panel-head h2 { margin-bottom: 0; font-size: clamp(19px, 2vw, 24px); }
+.overview-knot-link { display: inline-block; margin-left: 14px; white-space: nowrap; }
+@media (max-width: 720px) {
+  .overview-knot-link { display: block; margin: 8px 0 0; }
+}
